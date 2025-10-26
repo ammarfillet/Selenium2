@@ -1,0 +1,193 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-10-26T16:49:36.623Z",
+    "end": "2025-10-26T16:49:46.060Z",
+    "duration": 9437,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "5b3bf219-0987-407d-a203-15a07a4eed1c",
+      "title": "",
+      "fullFile": "C:\\Users\\ammar\\OneDrive\\Desktop\\QA - DigitalSkola\\Homework-9\\tests\\sesi9.js",
+      "file": "\\tests\\sesi9.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "0e4905c5-72e9-4bcd-8158-8a1dce5397c4",
+          "title": "Saucedemo testing",
+          "fullFile": "C:\\Users\\ammar\\OneDrive\\Desktop\\QA - DigitalSkola\\Homework-9\\tests\\sesi9.js",
+          "file": "\\tests\\sesi9.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Saucedemo testing\"",
+              "fullTitle": "Saucedemo testing \"before all\" hook in \"Saucedemo testing\"",
+              "timedOut": false,
+              "duration": 1179,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await new Builder().forBrowser(\"chrome\").build();\nawait driver.manage().setTimeouts({ implicit: 10000 });\nawait driver.manage().window().maximize();",
+              "err": {},
+              "uuid": "04ef326a-da8a-4fd1-b038-c2188d3af69b",
+              "parentUUID": "0e4905c5-72e9-4bcd-8158-8a1dce5397c4",
+              "isHook": true,
+              "skipped": false
+            },
+            {
+              "title": "\"before each\" hook in \"Saucedemo testing\"",
+              "fullTitle": "Saucedemo testing \"before each\" hook in \"Saucedemo testing\"",
+              "timedOut": false,
+              "duration": 26,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "this.timeout(30000);\n\nconst currentUrl = await driver.getCurrentUrl();\n\nif (currentUrl.includes(\"inventory.html\")) {\n  console.log(\"✓ Already logged in, skipping login\");\n  return;\n}\n\nconsole.log(\"→ Performing login...\");\nawait driver.get(\"https://www.saucedemo.com/\");\n\nawait driver.wait(until.elementLocated(By.id(\"user-name\")), 10000);\n\nconst usernameField = await driver.findElement(By.id(\"user-name\"));\nawait usernameField.clear();\nawait usernameField.sendKeys(\"standard_user\");\n\nconst passwordField = await driver.findElement(By.id(\"password\"));\nawait passwordField.clear();\nawait passwordField.sendKeys(\"secret_sauce\");\nawait driver.findElement(By.id(\"login-button\")).click();\nawait driver.wait(until.urlContains(\"inventory.html\"), 15000);\n\nawait driver.wait(\n  until.elementLocated(By.className(\"product_sort_container\")), \n  10000\n);\n\nconsole.log(\"✓ Login successful\");",
+              "err": {},
+              "uuid": "e9ade9fd-47b0-426f-b905-e727c7d72928",
+              "parentUUID": "0e4905c5-72e9-4bcd-8158-8a1dce5397c4",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Saucedemo testing\"",
+              "fullTitle": "Saucedemo testing \"after all\" hook in \"Saucedemo testing\"",
+              "timedOut": false,
+              "duration": 2241,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "this.timeout(15000);\n\ntry {\n  const currentUrl = await driver.getCurrentUrl();\n  \n  if (currentUrl.includes(\"inventory.html\")) {\n    console.log(\"→ Performing logout...\");\n    \n    const burgerMenu = await driver.findElement(By.id(\"react-burger-menu-btn\"));\n    await driver.executeScript(\"arguments[0].click();\", burgerMenu);\n    \n    await driver.sleep(1000);\n    \n    const logoutLink = await driver.findElement(By.id(\"logout_sidebar_link\"));\n    await driver.executeScript(\"arguments[0].click();\", logoutLink);\n    \n    await driver.sleep(1000);\n    console.log(\"✓ Logout successful\");\n  }\n} catch (err) {\n  console.warn(\"⚠ Gagal logout:\", err.message);\n} finally {\n  if (driver) {\n    await driver.quit();\n    console.log(\"✓ Browser closed\");\n  }\n}",
+              "err": {},
+              "uuid": "7f86cc64-2c17-4bf0-be96-609319cd8046",
+              "parentUUID": "0e4905c5-72e9-4bcd-8158-8a1dce5397c4",
+              "isHook": true,
+              "skipped": false
+            },
+            {
+              "title": "\"after each\" hook in \"Saucedemo testing\"",
+              "fullTitle": "Saucedemo testing \"after each\" hook in \"Saucedemo testing\"",
+              "timedOut": false,
+              "duration": 1,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "console.log(\"→ Test completed, keeping session\");",
+              "err": {},
+              "uuid": "06412d79-6fd2-400d-9bf4-c6f894ea7cca",
+              "parentUUID": "0e4905c5-72e9-4bcd-8158-8a1dce5397c4",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Login ke Saucedemo",
+              "fullTitle": "Saucedemo testing Login ke Saucedemo",
+              "timedOut": false,
+              "duration": 8,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const currentUrl = await driver.getCurrentUrl();\nassert(\n  currentUrl.includes(\"inventory.html\"),\n  \"Login gagal — tidak diarahkan ke halaman inventory\"\n);\nconsole.log(\"✓ Test passed: User is on inventory page\");",
+              "err": {},
+              "uuid": "1d326453-bada-4e51-8ab9-25660708e9bf",
+              "parentUUID": "0e4905c5-72e9-4bcd-8158-8a1dce5397c4",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Sortir produk Z-A",
+              "fullTitle": "Saucedemo testing Sortir produk Z-A",
+              "timedOut": false,
+              "duration": 3814,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "this.timeout(15000);\n\nconsole.log(\"→ Selecting Z-A sort option...\");\n\n// Method: Click dropdown, lalu click option\nconst sortDropdown = await driver.findElement(By.className(\"product_sort_container\"));\n\n// Click untuk buka dropdown\nawait sortDropdown.click();\nawait driver.sleep(500);\n\n// Cari dan click option dengan value \"za\"\nconst optionZA = await driver.findElement(By.css(\"select.product_sort_container option[value='za']\"));\nawait optionZA.click();\n\n// Tunggu sorting selesai - tambah waktu tunggu\nawait driver.sleep(3000);\n\nconsole.log(\"✓ Z-A option clicked\");\n// Ambil product names setelah sorting\nconst productElements = await driver.findElements(By.className(\"inventory_item_name\"));\nconst productNames = [];\nfor (let el of productElements) {\n  const name = await el.getText();\n  productNames.push(name);\n}\nconst sortedNames = [...productNames].sort().reverse();\nconsole.log(\"Actual product order:\", productNames);\nconsole.log(\"Expected Z-A order:\", sortedNames);\nassert.deepStrictEqual(\n  productNames,\n  sortedNames,\n  \"Produk tidak diurutkan dari Z ke A dengan benar\"\n);\n\nconsole.log(\"✓ Test passed: Products sorted Z-A correctly\");",
+              "err": {},
+              "uuid": "a9d17bb6-629f-4c79-93ba-7e4df0dba43c",
+              "parentUUID": "0e4905c5-72e9-4bcd-8158-8a1dce5397c4",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "1d326453-bada-4e51-8ab9-25660708e9bf",
+            "a9d17bb6-629f-4c79-93ba-7e4df0dba43c"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 3822,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 60000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 60000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "10.8.2"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.0"
+    }
+  }
+}
